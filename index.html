@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<title>MIRKO GUADALUPI PORTFOLIO</title>
+<meta name="description" content="">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/bootstrap-theme.min.css">
+<link rel="stylesheet" href="css/fontAwesome.css">
+<link rel="stylesheet" href="css/light-box.css">
+<link rel="stylesheet" href="css/templatemo-main.css">
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700,800" rel="stylesheet">
+<script src="js/vendor/modernizr-2.8.3-respond-1.4.2.min.js"></script>
+
+<style>
+/* CASE STUDIES GRID */
+.case-grid { display: flex; flex-wrap: wrap; gap: 30px; margin-left: -15px; margin-right: -15px; }
+.case-item { padding-left: 15px; padding-right: 15px; margin-bottom: 40px; width: 100%; }
+@media(min-width: 576px) { .case-item { width: 50%; } }
+@media(min-width: 992px) { .case-item { width: 33.3333%; } }
+
+/* CASE STUDIES - CARD (NON BIANCHE) */
+.case-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  border-radius: 14px;
+  overflow: hidden;
+
+  background: rgba(208, 178, 118, 0.625);
+  border: 1px solid rgba(255,255,255,0.10);
+
+  padding: 30px 20px;
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+  height: 100%;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.case-wrapper h4 { color: #fff; }
+.case-wrapper p { color: rgba(255,255,255,0.85); }
+
+.case-wrapper img,
+.case-wrapper iframe {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.case-wrapper img, .case-wrapper embed { width: 100%; height: auto; display: block; border-radius: 10px; transition: transform 0.45s ease, box-shadow 0.45s ease; }
+.case-wrapper h4 { margin: 14px 0 6px; font-size: 18px; font-weight: 600; }
+.case-wrapper p { margin: 0 0 12px; font-size: 14px; color: #ffffff; }
+.case-wrapper:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(10,10,10,0.08); }
+.case-wrapper:hover img, .case-wrapper:hover embed { transform: scale(1.06); box-shadow: 0 12px 28px rgba(0,0,0,0.12); }
+
+/* TITLES */
+.title-anim { opacity: 0; transform: translateY(12px); animation: fadeUp 0.7s ease forwards; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+.btn--case { display: inline-block; padding: 10px 18px; border-radius: 6px; text-decoration: none; }
+.text-center { text-align: center; }
+.content.case-studies { padding: 60px 20px; }
+.author-image img { max-width: 100%; border-radius: 6px; display:block; }
+.main-btn a, .fb-btn a { text-decoration:none; }
+
+/* REVEAL (animazioni moderne senza reset su hashchange) */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.22,.9,.31,1), transform .6s cubic-bezier(.22,.9,.31,1); will-change: transform, opacity; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* SLIDE 3: layout pulito senza <br> a cascata */
+.work-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+@media(min-width: 992px) { .work-grid { grid-template-columns: 1.05fr 0.95fr; } }
+
+.work-block {
+  margin-bottom: 18px;
+}
+.work-images img{
+  width: 100%;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  display:block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sequence">
+  <div class="seq-preloader">
+    <svg width="39" height="16" viewBox="0 0 39 16" xmlns="http://www.w3.org/2000/svg" class="seq-preload-indicator">
+      <g fill="#F96D38">
+        <path class="seq-preload-circle seq-preload-circle-1" d="M3.999 12.012c2.209 0 3.999-1.791 3.999-3.999s-1.79-3.999-3.999-3.999-3.999 1.791-3.999 3.999 1.79 3.999 3.999 3.999z"/>
+        <path class="seq-preload-circle seq-preload-circle-2" d="M15.996 13.468c3.018 0 5.465-2.447 5.465-5.466 0-3.018-2.447-5.465-5.465-5.465-3.019 0-5.466 2.447-5.466 5.465 0 3.019 2.447 5.466 5.466 5.466z"/>
+        <path class="seq-preload-circle seq-preload-circle-3" d="M31.322 15.334c4.049 0 7.332-3.282 7.332-7.332 0-4.049-3.282-7.332-7.332-7.332s-7.332 3.283-7.332 7.332c0 4.05 3.283 7.332 7.332 7.332z"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<nav>
+  <div class="mini-logo">
+      <img src="img/mini_logo.png" alt="">
+  </div>
+  <ul>
+    <li><a href="#1"><i class="fa fa-home"></i> <em>Home</em></a></li>
+    <li><a href="#2"><i class="fa fa-user"></i> <em>About</em></a></li>
+    <li><a href="#3"><i class="fa fa-briefcase"></i> <em>Work Experience</em></a></li>
+    <li><a href="#4"><i class="fa fa-book"></i> <em>Education</em></a></li>
+    <li><a href="#5"><i class="fa fa-folder-open"></i> <em>Case Studies</em></a></li>
+    <li><a href="#7"><i class="fa fa-envelope"></i> <em>Contact</em></a></li>
+  </ul>
+</nav>
+
+<div class="slides">
+
+<!-- SLIDE 1 -->
+<div class="slide" id="1">
+  <div class="content first-content">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-3">
+          <div class="author-image"><img src="img/author-image.jpeg" alt="Author Image"></div>
+        </div>
+        <div class="col-md-9">
+          <h2>MIRKO GUADALUPI</h2>
+          <p><b>Digital Strategist & Graphic Designer specializzato in marketing digitale, contenuti visivi, strategie ad alte performance e brand positioning.</b></p>
+          <div class="main-btn"><a href="#2">Read More</a></div>
+          <div class="fb-btn"><a rel="nofollow" href="https://www.linkedin.com/in/mirko-guadalupi-265a78142/">Linkedin</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="2">
+  <div class="content second-content">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="left-content">
+            <h2>About Me</h2>
+            <p>Nato il 25 ottobre 1996 a Firenze, mi occupo di comunicazione digitale, content marketing e strategie social orientate alla crescita dei brand. Nel mio lavoro unisco creatività, analisi e visione strategica per costruire progetti che non solo raccontano un’identità, ma ne esaltano la personalità attraverso messaggi chiari, coerenti e immediatamente riconoscibili.</p>
+            <p>La mia attenzione è rivolta alla coerenza visiva e alla capacità del contenuto di trasmettere un valore autentico, capace di creare una connessione reale con il pubblico. Credo in una comunicazione che non si limita a “parlare”, ma che riesce a coinvolgere, emozionare e guidare l’utente verso un’esperienza significativa.</p>
+            <p>Opero con uno sguardo costantemente rivolto alle dinamiche del digitale e ai linguaggi in continua evoluzione, interpretando trend, comportamenti e nuove opportunità per trasformarli in strumenti efficaci al servizio delle aziende. Il mio obiettivo è dare forma a strategie che funzionano davvero, unendo estetica, funzionalità e un approccio metodico orientato ai risultati.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="right-image">
+            <img src="img/image0.jpeg" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3 -->
+<!-- SLIDE 3 -->
+<div class="slide" id="3">
+  <div class="content third-content">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-12">
+
+          <div class="experience-list">
+
+            <!-- Esperienza 1 -->
+            <div class="experience-item reveal">
+              <div class="experience-text">
+                <h2>Digital Strategist e Graphic Designer</h2>
+                <p>
+                  Durante questa esperienza ho sviluppato strategie di marketing digitale per il posizionamento del brand e l’ottimizzazione delle performance online. Ho condotto analisi di mercato e della concorrenza per individuare opportunità strategiche e guidare le decisioni operative. Ho progettato piani di contenuti per diversi canali digitali, garantendo coerenza comunicativa e allineamento agli obiettivi aziendali. Ho monitorato KPI e performance, ottimizzando campagne e iniziative sulla base dei dati. Infine, ho creato contenuti grafici e video per i social media, rafforzando la presenza online e migliorando l’engagement del pubblico.
+                </p>
+              </div>
+              <div class="experience-image">
+                <img src="img/work1.jpg" alt="Progetto Digital Strategist">
+              </div>
+            </div>
+
+            <!-- Esperienza 2 -->
+            <div class="experience-item reveal">
+              <div class="experience-text">
+                <h2>Lead Qualification Executive</h2>
+                <p>
+                  Durante questa esperienza mi sono occupato della gestione del portafoglio clienti attuale, assicurando continuità nelle relazioni commerciali e supporto costante alle diverse esigenze. Ho svolto attività di ricerca e contatto di nuovi potenziali clienti, contribuendo all’ampliamento delle opportunità commerciali e allo sviluppo del business. Mi sono dedicato/a inoltre all’analisi del mercato e-commerce in Italia, monitorando trend, competitor e comportamenti dei consumatori per individuare nuove aree di crescita e orientare le strategie aziendali.
+                </p>
+              </div>
+              <div class="experience-image">
+                <img src="img/work2.jpg" alt="Lead Qualification Executive">
+              </div>
+            </div>
+
+            <!-- Esperienza 3 -->
+            <div class="experience-item reveal">
+              <div class="experience-text">
+                <h2>Impiegato Marketing</h2>
+                <p>
+                  Durante questa esperienza mi sono occupato della gestione dei lead commerciali, seguendo il processo dalla generazione fino alla conversione, e della gestione del portafoglio clienti attuale, assicurando relazioni solide e supporto costante. Ho partecipato allo sviluppo di piani di marketing tramite i social media, progettando strategie mirate per aumentare visibilità e engagement. A completamento del ruolo, mi sono dedicato/a alla creazione di contenuti social, realizzando materiali grafici e multimediali per comunicare efficacemente il brand e coinvolgere il pubblico.
+                </p>
+              </div>
+              <div class="experience-image">
+                <img src="img/work3.png" alt="Impiegato Marketing social media">
+              </div>
+            </div>
+
+            <!-- Esperienza 4 -->
+            <div class="experience-item reveal">
+              <div class="experience-text">
+                <h2>Impiegato Marketing</h2>
+                <p>
+                  Durante questa esperienza mi sono occupato della creazione di grafiche per la promozione di prodotti ed eventi, sviluppando materiali visivi efficaci per supportare le attività commerciali e di comunicazione. Ho partecipato allo sviluppo di piani di marketing tramite i social media, progettando strategie mirate per aumentare visibilità e coinvolgimento del pubblico. A completamento del ruolo, mi sono dedicato/a alla creazione di contenuti per i social media, realizzando materiali grafici e multimediali coerenti con l’identità del brand e capaci di generare engagement.
+                </p>
+              </div>
+              <div class="experience-image">
+                <img src="img/work4.png" alt="Impiegato Marketing grafica">
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4 (EDUCATION – DESCRIPTIVE & MODERN) -->
+<!-- SLIDE 4 (EDUCATION – EQUILIBRATA TESTO / IMMAGINE) -->
+<div class="slide" id="4">
+  <div class="content third-content">
+    <div class="container-fluid">
+
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <h2 class="title-anim">Education</h2>
+        </div>
+      </div>
+
+      <div class="education-list">
+
+        <!-- Education 1 -->
+        <div class="education-item-row reveal">
+          <div class="education-text">
+            <h3>Master in Digital Marketing & AI</h3>
+            <p><b>AULAB</b></p>
+            <p>
+              Percorso focalizzato su strategie di digital marketing, data-driven decision making,
+              automazioni e integrazione dell’intelligenza artificiale nei processi di comunicazione.
+            </p>
+          </div>
+          <div class="education-image">
+            <img src="img/logo1.png" alt="AULAB" class="edu-logo logo-aulab">
+
+          </div>
+        </div>
+
+        <!-- Education 2 -->
+        <div class="education-item-row reveal">
+          <div class="education-text">
+            <h3>Master AI Strategist</h3>
+            <p><b>CHALLENGE NETWORK</b></p>
+            <p>
+              Formazione orientata all’applicazione strategica dell’AI nei contesti aziendali,
+              con focus su analisi, ottimizzazione dei processi e supporto alle decisioni.
+            </p>
+          </div>
+          <div class="education-image">
+            <img src="img/logo6.jpg" alt="MANPOWER" class="edu-logo logo-manpower">
+
+          </div>
+        </div>
+
+        <!-- Education 3 -->
+        <div class="education-item-row reveal">
+          <div class="education-text">
+            <h3>Master in Comunicazione Digitale e Social Media Marketing</h3>
+            <p><b>Radar Academy – School of Management</b></p>
+            <p>
+              Approfondimento su branding, social media strategy, content marketing
+              e gestione dei canali digitali orientati alla crescita del brand.
+            </p>
+          </div>
+          <div class="education-image">
+            <img src="img/logo2.png" alt="Radar Academy" class="edu-logo logo-radar">
+
+          </div>
+        </div>
+
+        <!-- Education 4 -->
+        <div class="education-item-row reveal">
+          <div class="education-text">
+            <h3>Laurea Triennale in Progettazione e Gestione di Eventi</h3>
+            <p><b>Università degli Studi di Firenze</b></p>
+            <p>
+              Percorso accademico incentrato su comunicazione, marketing culturale
+              e gestione di progetti creativi nel settore artistico e dello spettacolo.
+            </p>
+          </div>
+          <div class="education-image">
+            <img src="img/logo4.png" alt="Università di Firenze" class="edu-logo logo-unifi">
+
+          </div>
+        </div>
+
+        <!-- Education 5 -->
+        <div class="education-item-row reveal">
+          <div class="education-text">
+            <h3>Diploma in Grafica pubblicitaria e fotografia</h3>
+            <p><b>Liceo artistico di Porta Romana e Sesto Fiorentino</b></p>
+            <p>
+              Formazione artistica con focus su grafica, composizione visiva,
+              fotografia e linguaggi espressivi applicati alla comunicazione.
+            </p>
+          </div>
+          <div class="education-image">
+           <img src="img/logo5.png" alt="Liceo Artistico" class="edu-logo logo-liceo">
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- SLIDE 5 (CASE STUDIES - PAGE 1) -->
+<!-- SLIDE 5 (CASE STUDIES – LAYOUT EQUILIBRATO) -->
+<div class="slide" id="5">
+  <div class="content case-studies">
+    <div class="container-fluid">
+
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <h2 class="title-anim">Case Studies</h2>
+        </div>
+      </div>
+
+      <div class="case-list">
+
+        <!-- Case Study 1 -->
+        <div class="case-row reveal">
+          <div class="case-text">
+            <h4>PROJECT WORK CARPISA</h4>
+            <p>Obbiettivo del Project Work su Carpisa era di offrire una strategia chiara e attuabile per migliorare l’esperienza utente, la sostenibilità e l’efficacia digitale del brand.</p>
+            <a href="pdf/progetto1.pdf" target="_blank" class="btn btn--case case-btn">Apri a pagina intera</a>
+          </div>
+          <div class="case-image">
+            <img src="img/progetto1.jpg" alt="PROJECT WORK CARPISA">
+          </div>
+        </div>
+
+        <!-- Case Study 2 -->
+        <div class="case-row reveal">
+          <div class="case-text">
+            <h4>Case Study PINALLI</h4>
+            <p>In questo case study ho analizzato il sito di Pinalli, focalizzandomi sui punti di forza della piattaforma e sulla user experience. L’analisi ha messo in evidenza una struttura chiara e intuitiva, un’architettura dell’informazione ben organizzata e un percorso utente fluido, progettato per facilitare la navigazione e l’esperienza di acquisto. Particolare attenzione è stata dedicata all’usabilità, alla coerenza visiva e all’ottimizzazione del funnel, evidenziando le scelte strategiche che rendono il sito efficace e orientato alla conversione.</p>
+            <a href="pdf/progetto2.pdf" target="_blank" class="btn btn--case case-btn">Apri a pagina intera</a>
+          </div>
+          <div class="case-image">
+            <img src="img/progetto2.jpg" alt="Case Study PINALLI">
+          </div>
+        </div>
+
+        <!-- Case Study 3 -->
+        <div class="case-row reveal">
+          <div class="case-text">
+            <h4>Case Study Winni's</h4>
+            <p>Breve descrizione del progetto.</p>
+            <a href="pdf/progetto3.pdf" target="_blank" class="btn btn--case case-btn">Apri a pagina intera</a>
+          </div>
+          <div class="case-image">
+            <img src="img/progetto3.jpg" alt="Case Study Winni's">
+          </div>
+        </div>
+
+        <!-- Case Study 4 -->
+        <div class="case-row reveal">
+          <div class="case-text">
+            <h4>Case Study DISNEY+</h4>
+            <p>Breve descrizione del progetto.</p>
+            <a href="pdf/progetto4.pdf" target="_blank" class="btn btn--case case-btn">Apri a pagina intera</a>
+          </div>
+          <div class="case-image">
+            <img src="img/progetto4.jpg" alt="Case Study DISNEY+">
+          </div>
+        </div>
+
+        <!-- Case Study 5 -->
+        <div class="case-row reveal">
+          <div class="case-text">
+            <h4>Progetto 5</h4>
+            <p>Breve descrizione del progetto.</p>
+            <a href="pdf/progetto5.pdf" target="_blank" class="btn btn--case case-btn">Apri a pagina intera</a>
+          </div>
+          <div class="case-image">
+            <img src="img/progetto5.jpg"></img>
+          </div>
+        </div>
+
+        <!-- Case Study 6 -->
+        <div class="case-row reveal">
+          <div class="case-text">
+            <h4>Progetto 6</h4>
+            <p>Breve descrizione del progetto.</p>
+            <a href="pdf/progetto6.pdf" target="_blank" class="btn btn--case case-btn">Apri a pagina intera</a>
+          </div>
+          <div class="case-image">
+            <iframe src="pdf/progetto6.pdf"></iframe>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="text-center" style="margin-top: 40px;">
+        <a href="#6" class="btn btn--case case-btn">Vai alla pagina 2</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- SLIDE 6 (CASE STUDIES - PAGE 2) -->
+<!-- SLIDE 6 (CASE STUDIES – PAGINA 2, LAYOUT EQUILIBRATO) -->
+<div class="slide" id="6">
+  <div class="content case-studies">
+    <div class="container-fluid">
+
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <h2 class="title-anim">Case Studies — Pagina 2</h2>
+        </div>
+      </div>
+
+      <div class="case-list">
+
+        <!-- Case Study 7 -->
+        <div class="case-row reveal">
+          <div class="case-text">
+            <h4>Progetto 7</h4>
+            <p>Breve descrizione del progetto.</p>
+            <a href="pdf/progetto7.pdf" target="_blank" class="btn btn--case case-btn">
+              Apri a pagina intera
+            </a>
+          </div>
+          <div class="case-image">
+            <iframe src="pdf/progetto7.pdf"></iframe>
+          </div>
+        </div>
+
+        <!-- Case Study 8 -->
+        <div class="case-row reveal">
+          <div class="case-text">
+            <h4>Progetto 8</h4>
+            <p>Breve descrizione del progetto.</p>
+            <a href="pdf/progetto8.pdf" target="_blank" class="btn btn--case case-btn">
+              Apri a pagina intera
+            </a>
+          </div>
+          <div class="case-image">
+            <iframe src="pdf/progetto8.pdf"></iframe>
+          </div>
+        </div>
+
+        <!-- Case Study 9 -->
+        <div class="case-row reveal">
+          <div class="case-text">
+            <h4>Progetto 9</h4>
+            <p>Breve descrizione del progetto.</p>
+            <a href="pdf/progetto9.pdf" target="_blank" class="btn btn--case case-btn">
+              Apri a pagina intera
+            </a>
+          </div>
+          <div class="case-image">
+            <iframe src="pdf/progetto9.pdf"></iframe>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="text-center" style="margin-top: 40px;">
+        <a href="#5" class="btn btn--case case-btn">Torna alla Pagina 1</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- SLIDE 7: CONTATTI -->
+<!-- SLIDE 7: CONTATTI – VERSIONE POTENZIATA -->
+<div class="slide" id="7">
+  <div class="content contact-content">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-12 text-center">
+
+          <h2 class="title-anim">Lavoriamo insieme</h2>
+          <p class="contact-intro">
+            Hai un progetto, un brand o un’idea da far crescere?<br>
+            Trasformiamola in una strategia che funziona davvero.
+          </p>
+
+          <div class="contact-card reveal">
+            <p><strong>MIRKO GUADALUPI</strong></p>
+
+            <p>
+              <i class="fa fa-envelope"></i>
+              <a href="mailto:mirko.guadalupi@outlook.it">
+                mirko.guadalupi@outlook.it
+              </a>
+            </p>
+
+            <p>
+              <i class="fa fa-phone"></i>
+              <a href="tel:+393204103378">
+                +39 320 410 3378
+              </a>
+            </p>
+
+            <p>
+              <i class="fa fa-linkedin"></i>
+              <a href="https://www.linkedin.com/in/mirko-guadalupi-265a78142/" target="_blank">
+                LinkedIn Profile
+              </a>
+            </p>
+          </div>
+
+          <div class="contact-cta">
+            <a href="mailto:mirko.guadalupi@outlook.it" class="btn btn--case case-btn">
+              Scrivimi ora
+            </a>
+            <a href="#1" class="btn btn--case case-btn outline">
+              Torna all’inizio
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="footer"></div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+<script>window.jQuery || document.write('<script src="js/vendor/jquery-1.11.2.min.js"><\/script>')</script>
+<script src="js/vendor/bootstrap.min.js"></script>
+<script src="js/datepicker.js"></script>
+<script src="js/plugins.js"></script>
+<script src="js/main.js"></script>
+
+<!-- Reveal animations via IntersectionObserver -->
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    for (var i = 0; i < els.length; i++) els[i].classList.add('is-visible');
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  for (var j = 0; j < els.length; j++) io.observe(els[j]);
+})();
+</script>
+
+</body>
+</html>
